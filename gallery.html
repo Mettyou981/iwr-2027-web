@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery – 46th IWR Węgorzewo 2027</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-iwr.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="nav_gallery">Gallery</span>
+        <h1 data-i18n="gallery_page_title">IWR Photo Gallery</h1>
+        <p class="section-lead" data-i18n="gallery_page_lead">Highlights from past International Waterbike Regatta editions — racing, engineering craftsmanship, and team spirit.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="tablist" aria-label="Gallery categories">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="gal_all">All Photos</button>
+          <button type="button" class="filter-btn" data-filter="racing" data-i18n="gal_racing">Racing</button>
+          <button type="button" class="filter-btn" data-filter="engineering" data-i18n="gal_engineering">Engineering &amp; Teams</button>
+          <button type="button" class="filter-btn" data-filter="awards" data-i18n="gal_awards">Atmosphere &amp; Awards</button>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-item" data-category="racing">
+            <img src="assets/img/iwr-95.webp" alt="Waterbikes racing on the course" loading="lazy" />
+            <div class="gallery-caption" data-i18n="cap_5">Multi-hull and hydrofoil waterbikes racing on the course</div>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="racing">
+            <img src="assets/img/iwr-127.webp" alt="Fleet lined up on the water" loading="lazy" />
+            <div class="gallery-caption" data-i18n="cap_6">Fleet lined up on the water during competition</div>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="engineering">
+            <img src="assets/img/iwr-61.webp" alt="Carrying composite hull to launch dock" loading="lazy" />
+            <div class="gallery-caption" data-i18n="cap_4">Carrying a composite human-powered hull to the launch dock</div>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="engineering">
+            <img src="assets/img/iwr-28.webp" alt="Fine-tuning drivetrain" loading="lazy" />
+            <div class="gallery-caption" data-i18n="cap_2">Fine-tuning the mechanical drivetrain in the paddock</div>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="engineering">
+            <img src="assets/img/iwr-240.webp" alt="Technical briefing" loading="lazy" />
+            <div class="gallery-caption" data-i18n="cap_9">Technical briefing and strategy notes before the heats</div>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="engineering">
+            <img src="assets/img/iwr-230.webp" alt="Politechnika Gdańska KSTO KORAB team" loading="lazy" />
+            <div class="gallery-caption" data-i18n="cap_8">Politechnika Gdańska / KSTO KORAB team photo</div>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="awards">
+            <img src="assets/img/iwr-1.webp" alt="KSTO KORAB crew with trophy" loading="lazy" />
+            <div class="gallery-caption" data-i18n="cap_1">KSTO KORAB crew with the IWR perpetual trophy</div>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="awards">
+            <img src="assets/img/iwr-165.webp" alt="Award ceremony" loading="lazy" />
+            <div class="gallery-caption" data-i18n="cap_7">Celebrating with the IWR mechanical trophy</div>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="awards">
+            <img src="assets/img/iwr-49.webp" alt="Spectators cheering" loading="lazy" />
+            <div class="gallery-caption" data-i18n="cap_3">Spectators and teams cheering along the waterfront</div>
+          </button>
+
+          <button type="button" class="gallery-item" data-category="awards">
+            <img src="assets/img/iwr-illustration.webp" alt="IWR 2027 illustration" loading="lazy" />
+            <div class="gallery-caption" data-i18n="cap_10">IWR 2027 Węgorzewo regatta camp illustration</div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <button type="button" class="lightbox-prev" id="lightbox-prev" aria-label="Previous">‹</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+    <button type="button" class="lightbox-next" id="lightbox-next" aria-label="Next">›</button>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

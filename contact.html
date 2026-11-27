@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – 46th IWR Węgorzewo 2027</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-iwr.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="nav_contact">Contact</span>
+        <h1 data-i18n="contact_page_title">Contact the Organizers</h1>
+        <p class="section-lead" data-i18n="contact_page_lead">Questions about team registration, technical regulations, or B2B sponsorship for IWR 2027? Reach out to the KSTO KORAB organizing team.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items: start;">
+        <article class="card">
+          <h2 class="section-title" style="font-size:1.55rem;" data-i18n="contact_info_title">Organizing Committee</h2>
+          <ul class="fact-list">
+            <li>
+              <strong data-i18n="contact_host_label">Host Organization</strong><br />
+              <span data-i18n="contact_host_val">KSTO KORAB – Gdańsk University of Technology</span>
+            </li>
+            <li>
+              <strong data-i18n="contact_venue_label">Regatta Venue</strong><br />
+              <span data-i18n="contact_venue_val">Mamry Public Beach, 11-600 Węgorzewo, Poland</span>
+            </li>
+            <li>
+              <strong data-i18n="contact_dates_label">Event Dates</strong><br />
+              <span data-i18n="contact_dates_val">19–23 May 2027</span>
+            </li>
+            <li>
+              <strong data-i18n="contact_email_label">Email</strong><br />
+              <a data-org-email href="mailto:iwr2027-org@example.com">iwr2027-org@example.com</a>
+            </li>
+            <li>
+              <strong>Instagram</strong><br />
+              <a data-social-ig href="https://www.instagram.com/iwr_2027/" target="_blank" rel="noopener noreferrer">@iwr_2027</a>
+            </li>
+            <li>
+              <strong>Facebook</strong><br />
+              <a data-social-fb href="https://www.facebook.com/events/2099834284732437/" target="_blank" rel="noopener noreferrer">46th IWR – Węgorzewo 2027</a>
+            </li>
+          </ul>
+          <div style="margin-top:20px;">
+            <a class="btn btn-outline" href="https://maps.google.com/?q=Plaża+Miejska+Mamry+Węgorzewo" target="_blank" rel="noopener noreferrer" data-i18n="venue_map_btn">Open in Google Maps</a>
+          </div>
+        </article>
+
+        <div class="form-card">
+          <h2 class="section-title" style="font-size:1.55rem;" data-i18n="contact_form_title">Send a Message</h2>
+          <form data-iwr-form data-subject="IWR 2027 Contact Inquiry">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="c_name" data-i18n="f_name">Your Name</label>
+                <input id="c_name" name="Name" type="text" required />
+              </div>
+              <div class="form-field">
+                <label for="c_email" data-i18n="f_email">Email Address</label>
+                <input id="c_email" name="Email" type="email" required />
+              </div>
+              <div class="form-field full">
+                <label for="c_topic" data-i18n="f_topic">Topic</label>
+                <select id="c_topic" name="Topic">
+                  <option value="Team Participation" data-i18n="f_topic_1">Team Participation</option>
+                  <option value="B2B Sponsorship & Partnership" data-i18n="f_topic_2">B2B Sponsorship &amp; Partnership</option>
+                  <option value="Technical Rules Question" data-i18n="f_topic_3">Technical Rules Question</option>
+                  <option value="Media / General Inquiry" data-i18n="f_topic_4">Media / General Inquiry</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="c_msg" data-i18n="f_message">Message</label>
+                <textarea id="c_msg" name="Message" rows="5" required></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+              <button class="btn btn-primary" type="submit" data-i18n="f_submit_contact">Send Message</button>
+            </div>
+            <div class="form-status" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

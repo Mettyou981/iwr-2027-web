@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teams &amp; Registration – 46th IWR Węgorzewo 2027</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-iwr.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="nav_teams">Teams</span>
+        <h1 data-i18n="teams_page_title">Teams &amp; Pre-Registration</h1>
+        <p class="section-lead" data-i18n="teams_page_lead">Planning to bring a university team to Węgorzewo in May 2027? Submit your preliminary team interest below.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items: start;">
+        <div class="form-card">
+          <h2 class="section-title" style="font-size:1.55rem;" data-i18n="teams_form_title">Preliminary Team Registration</h2>
+          <p style="color:var(--muted); margin-bottom:24px;" data-i18n="teams_form_note">Submitting this form notifies the KSTO KORAB organizing committee so we can send you the official registration packet and rulebook updates.</p>
+
+          <form data-iwr-form data-subject="IWR 2027 Team Pre-Registration">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="university" data-i18n="f_university">University / Institution</label>
+                <input id="university" name="University" type="text" required />
+              </div>
+              <div class="form-field">
+                <label for="team_name" data-i18n="f_team_name">Team Name</label>
+                <input id="team_name" name="Team Name" type="text" required />
+              </div>
+              <div class="form-field">
+                <label for="country" data-i18n="f_country">Country</label>
+                <input id="country" name="Country" type="text" required />
+              </div>
+              <div class="form-field">
+                <label for="captain" data-i18n="f_captain">Team Captain / Contact Person</label>
+                <input id="captain" name="Contact Person" type="text" required />
+              </div>
+              <div class="form-field">
+                <label for="team_email" data-i18n="f_email">Email Address</label>
+                <input id="team_email" name="Email" type="email" required />
+              </div>
+              <div class="form-field">
+                <label for="members" data-i18n="f_members">Estimated Crew &amp; Support Size</label>
+                <input id="members" name="Estimated Size" type="number" min="2" max="50" value="8" />
+              </div>
+              <div class="form-field full">
+                <label for="boat_type" data-i18n="f_boat_type">Expected Boat Concept</label>
+                <select id="boat_type" name="Boat Concept">
+                  <option value="Displacement / Monohull" data-i18n="f_boat_opt_1">Displacement / Monohull</option>
+                  <option value="Catamaran / Multihull" data-i18n="f_boat_opt_2">Catamaran / Multihull</option>
+                  <option value="Hydrofoil" data-i18n="f_boat_opt_3">Hydrofoil</option>
+                  <option value="Still in design phase" data-i18n="f_boat_opt_4">Still in design phase</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="notes" data-i18n="f_notes">Additional Notes (optional)</label>
+                <textarea id="notes" name="Notes" rows="3"></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+              <button class="btn btn-primary" type="submit" data-i18n="f_submit_team">Send Pre-Registration</button>
+            </div>
+            <div class="form-status" role="status"></div>
+          </form>
+        </div>
+
+        <div>
+          <article class="card" style="margin-bottom:24px;">
+            <h3 data-i18n="info_title">Information for Participating Teams</h3>
+            <ul class="clean-list">
+              <li data-i18n="info_1">Participation: Mainly open to university teams from shipbuilding, marine engineering, and related technical disciplines.</li>
+              <li data-i18n="info_2">Requirement: Boats must be fully self-designed and self-built by the students.</li>
+              <li data-i18n="info_3">Regulations: Teams must participate in all official disciplines.</li>
+            </ul>
+          </article>
+          <img class="venue-photo" src="assets/img/iwr-28.webp" alt="Students preparing waterbike drivetrain" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

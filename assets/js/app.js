@@ -7,7 +7,7 @@
  */
 const SITE_CONFIG = {
   organizerEmail: "mates.pabich@gmail.com",
-  web3formsAccessKey: "",
+  web3formsAccessKey: "5af31cd8-dea9-4992-b799-3252e4db40c4",
   facebookUrl: "https://www.facebook.com/events/2099834284732437/",
   instagramUrl: "https://www.instagram.com/iwr_2027/"
 };

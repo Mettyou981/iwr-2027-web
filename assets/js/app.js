@@ -6,7 +6,7 @@
  * 3) Replace `facebookUrl` with your official Facebook page URL.
  */
 const SITE_CONFIG = {
-  organizerEmail: "mates.pabich@gmail.com",
+  organizerEmail: "iwr2027.kn@student.pg.edu.pl",
   web3formsAccessKey: "5af31cd8-dea9-4992-b799-3252e4db40c4",
   facebookUrl: "https://www.facebook.com/events/2099834284732437/",
   instagramUrl: "https://www.instagram.com/iwr_2027/"

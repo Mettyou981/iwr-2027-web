@@ -29,6 +29,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -37,6 +38,7 @@ body {
   color: var(--text);
   background: var(--bg);
   line-height: 1.65;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -963,20 +965,32 @@ a {
 
   .main-nav {
     position: absolute;
-    top: 76px;
+    top: 100%;
     left: 0;
     right: 0;
     background: #ffffff;
     border-bottom: 1px solid var(--border);
-    padding: 16px 24px 24px;
+    padding: 12px 18px 20px;
     flex-direction: column;
     align-items: stretch;
+    gap: 4px;
     display: none;
     box-shadow: var(--shadow-md);
   }
 
+  .main-nav a {
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.98rem;
+  }
+
   .main-nav.open {
     display: flex;
+  }
+
+  .chevron-band-green,
+  .chevron-band-pink {
+    background-size: 260px auto;
   }
 
   .grid-3,
@@ -987,19 +1001,178 @@ a {
 }
 
 @media (max-width: 600px) {
-  .schedule-grid,
-  .benefits-grid,
-  .gallery-grid,
-  .stats-grid {
-    grid-template-columns: 1fr;
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    min-height: 64px;
+    gap: 10px;
+    padding: 8px 0;
+  }
+
+  .brand {
+    min-width: 0;
+    flex: 1;
+    gap: 10px;
+  }
+
+  .brand img {
+    height: 38px;
+  }
+
+  .brand-title {
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .brand-tagline {
     display: none;
   }
 
+  .nav-wrap {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .hero {
+    padding: 36px 0 32px;
+  }
+
+  .hero-badge {
+    font-size: 0.76rem;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: 1.78rem;
+    line-height: 1.14;
+  }
+
+  .hero-subtitle {
+    margin-bottom: 22px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .page-hero {
+    padding: 36px 0 28px;
+  }
+
+  .section,
+  .band-yellow,
+  .band-sand,
+  .chevron-band {
+    padding: 44px 0;
+  }
+
+  .section-tight {
+    padding: 32px 0;
+  }
+
+  .chevron-band {
+    background-size: 100% auto;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .section-lead {
+    font-size: 0.98rem;
+    margin-bottom: 20px;
+  }
+
+  .schedule-grid,
+  .benefits-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 16px 12px;
+  }
+
+  .stat-value {
+    font-size: 1.55rem;
+  }
+
+  .card,
   .venue-box,
-  .form-card {
-    padding: 20px;
+  .form-card,
+  .innovation-callout {
+    padding: 18px;
+    border-radius: var(--radius-md);
+  }
+
+  .venue-box {
+    margin-top: 24px;
+  }
+
+  .waterbike-card {
+    padding: 16px;
+  }
+
+  .waterbike-header {
+    flex-wrap: wrap;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px;
+  }
+
+  .filter-bar {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .filter-btn {
+    padding: 7px 14px;
+    font-size: 0.84rem;
+  }
+
+  .lightbox {
+    padding: 14px;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    width: 38px;
+    height: 38px;
+    font-size: 1.2rem;
+  }
+
+  .lightbox-prev {
+    left: 10px;
+  }
+
+  .lightbox-next {
+    right: 10px;
+  }
+
+  .site-footer {
+    padding: 36px 0;
+  }
+
+  .footer-links {
+    gap: 12px 16px;
   }
 }

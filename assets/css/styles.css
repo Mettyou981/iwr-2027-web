@@ -659,6 +659,85 @@ a {
   border: 1px solid #fecaca;
 }
 
+.teams-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.form-section-title {
+  grid-column: 1 / -1;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--indigo);
+  margin: 10px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.waterbikes-stack {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.waterbike-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--indigo);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.waterbike-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.waterbike-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-danger-ghost:hover {
+  background: #fee2e2;
+}
+
+.waterbike-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (max-width: 960px) {
+  .teams-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Gallery */
 .filter-bar {
   display: flex;

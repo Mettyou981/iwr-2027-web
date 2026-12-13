@@ -179,6 +179,9 @@ function setupForms() {
             statusEl.className = "form-status show success";
             statusEl.textContent = dict.form_sent_api || "Sent!";
             form.reset();
+            if (typeof window.resetWaterbikes === "function" && form.querySelector("#waterbikes-container")) {
+              window.resetWaterbikes();
+            }
             return;
           }
           throw new Error("API error");
@@ -278,9 +281,121 @@ function renderSharedLayout() {
   }
 }
 
+function setupWaterbikeRegistration() {
+  const container = document.getElementById("waterbikes-container");
+  const countInput = document.getElementById("waterbike-count");
+  const addBtn = document.getElementById("add-waterbike-btn");
+  if (!container || !countInput) return;
+
+  const MAX_BOATS = 10;
+
+  function snapshotCards() {
+    return Array.from(container.querySelectorAll(".waterbike-card")).map((card) => ({
+      bikeName: card.querySelector("[data-wb-field='bikeName']")?.value || "",
+      capName: card.querySelector("[data-wb-field='capName']")?.value || "",
+      capSurname: card.querySelector("[data-wb-field='capSurname']")?.value || "",
+      hullSpec: card.querySelector("[data-wb-field='hullSpec']")?.value || "Displacement / Monohull",
+      hullDetails: card.querySelector("[data-wb-field='hullDetails']")?.value || ""
+    }));
+  }
+
+  function createCardMarkup(index, data, showRemove) {
+    const num = index + 1;
+    const card = document.createElement("div");
+    card.className = "waterbike-card";
+    card.innerHTML = `
+      <div class="waterbike-header">
+        <h4 class="waterbike-title">
+          <span data-i18n="f_waterbike_label">Waterbike</span> #${num}
+        </h4>
+        ${showRemove ? `<button type="button" class="btn-danger-ghost btn-sm" data-remove-wb="${index}" data-i18n="f_remove_waterbike">Remove</button>` : ""}
+      </div>
+      <div class="form-grid">
+        <div class="form-field full">
+          <label for="wb_${num}_name" data-i18n="f_bike_name">Bike Name</label>
+          <input id="wb_${num}_name" name="Waterbike ${num} - Bike Name" data-wb-field="bikeName" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="wb_${num}_cap_name" data-i18n="f_bike_captain_name">Bike Captain's Name</label>
+          <input id="wb_${num}_cap_name" name="Waterbike ${num} - Captain Name" data-wb-field="capName" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="wb_${num}_cap_surname" data-i18n="f_bike_captain_surname">Bike Captain's Surname</label>
+          <input id="wb_${num}_cap_surname" name="Waterbike ${num} - Captain Surname" data-wb-field="capSurname" type="text" required />
+        </div>
+        <div class="form-field full">
+          <label for="wb_${num}_hull" data-i18n="f_boat_type">Hull Specification</label>
+          <select id="wb_${num}_hull" name="Waterbike ${num} - Hull Specification" data-wb-field="hullSpec" required>
+            <option value="Displacement / Monohull" data-i18n="f_boat_opt_1">Displacement / Monohull</option>
+            <option value="Catamaran / Multihull" data-i18n="f_boat_opt_2">Catamaran / Multihull</option>
+            <option value="Trimaran" data-i18n="f_boat_opt_trimaran">Trimaran</option>
+            <option value="Hydrofoil" data-i18n="f_boat_opt_3">Hydrofoil</option>
+            <option value="Still in design phase / Other" data-i18n="f_boat_opt_4">Still in design phase / Other</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="wb_${num}_hull_details" data-i18n="f_hull_notes">Hull Details (optional)</label>
+          <input id="wb_${num}_hull_details" name="Waterbike ${num} - Hull Details" data-wb-field="hullDetails" type="text" data-i18n-placeholder="f_hull_notes_ph" placeholder="e.g. carbon hull, pedal-propeller, length / width..." />
+        </div>
+      </div>
+    `;
+
+    card.querySelector("[data-wb-field='bikeName']").value = data.bikeName || "";
+    card.querySelector("[data-wb-field='capName']").value = data.capName || "";
+    card.querySelector("[data-wb-field='capSurname']").value = data.capSurname || "";
+    card.querySelector("[data-wb-field='hullSpec']").value = data.hullSpec || "Displacement / Monohull";
+    card.querySelector("[data-wb-field='hullDetails']").value = data.hullDetails || "";
+    return card;
+  }
+
+  function renderWaterbikes(list) {
+    const items = list.slice(0, MAX_BOATS);
+    if (items.length === 0) items.push({});
+    container.innerHTML = "";
+    items.forEach((item, idx) => {
+      container.appendChild(createCardMarkup(idx, item, items.length > 1));
+    });
+    countInput.value = String(items.length);
+    if (addBtn) {
+      addBtn.disabled = items.length >= MAX_BOATS;
+    }
+    applyLanguage(document.documentElement.lang === "pl" ? "pl" : "en");
+  }
+
+  countInput.addEventListener("change", () => {
+    const target = Math.max(1, Math.min(MAX_BOATS, parseInt(countInput.value, 10) || 1));
+    const current = snapshotCards();
+    while (current.length < target) current.push({});
+    renderWaterbikes(current.slice(0, target));
+  });
+
+  addBtn?.addEventListener("click", () => {
+    const current = snapshotCards();
+    if (current.length < MAX_BOATS) {
+      current.push({});
+      renderWaterbikes(current);
+    }
+  });
+
+  container.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-remove-wb]");
+    if (!btn) return;
+    const idx = parseInt(btn.getAttribute("data-remove-wb"), 10);
+    const current = snapshotCards();
+    if (current.length > 1) {
+      current.splice(idx, 1);
+      renderWaterbikes(current);
+    }
+  });
+
+  window.resetWaterbikes = () => renderWaterbikes([{}]);
+  renderWaterbikes([{}]);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderSharedLayout();
   setupHeaderNavigation();
+  setupWaterbikeRegistration();
   applyLanguage(getInitialLang());
   setupGallery();
   setupForms();

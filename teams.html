@@ -20,7 +20,7 @@
     </section>
 
     <section class="section">
-      <div class="container grid-2" style="align-items: start;">
+      <div class="container teams-layout">
         <div class="form-card">
           <h2 class="section-title" style="font-size:1.55rem;" data-i18n="teams_form_title">Preliminary Team Registration</h2>
           <p style="color:var(--muted); margin-bottom:24px;" data-i18n="teams_form_note">Submitting this form notifies the KSTO KORAB organizing committee so we can send you the official registration packet and rulebook updates.</p>
@@ -29,38 +29,58 @@
             <div class="form-grid">
               <div class="form-field">
                 <label for="university" data-i18n="f_university">University / Institution</label>
-                <input id="university" name="University" type="text" required />
-              </div>
-              <div class="form-field">
-                <label for="team_name" data-i18n="f_team_name">Team Name</label>
-                <input id="team_name" name="Team Name" type="text" required />
+                <input id="university" name="University / Institution" type="text" required />
               </div>
               <div class="form-field">
                 <label for="country" data-i18n="f_country">Country</label>
                 <input id="country" name="Country" type="text" required />
               </div>
               <div class="form-field">
-                <label for="captain" data-i18n="f_captain">Team Captain / Contact Person</label>
-                <input id="captain" name="Contact Person" type="text" required />
+                <label for="team_name" data-i18n="f_team_name">Full Team Name</label>
+                <input id="team_name" name="Full Team Name" type="text" required />
               </div>
               <div class="form-field">
-                <label for="team_email" data-i18n="f_email">Email Address</label>
-                <input id="team_email" name="Email" type="email" required />
+                <label for="team_abbr" data-i18n="f_abbr_team_name">Abbreviated Team Name (if any)</label>
+                <input id="team_abbr" name="Abbreviated Team Name" type="text" />
+              </div>
+              <div class="form-field full">
+                <label for="team_email" data-i18n="f_contact_email">Contact Email Address</label>
+                <input id="team_email" name="Contact Email" type="email" required />
+              </div>
+
+              <h3 class="form-section-title" data-i18n="f_leader_heading">Team Leader Contact Information</h3>
+
+              <div class="form-field">
+                <label for="leader_name" data-i18n="f_leader_name">Name</label>
+                <input id="leader_name" name="Team Leader Name" type="text" required />
               </div>
               <div class="form-field">
-                <label for="members" data-i18n="f_members">Estimated Crew &amp; Support Size</label>
-                <input id="members" name="Estimated Size" type="number" min="2" max="50" value="8" />
+                <label for="leader_surname" data-i18n="f_leader_surname">Surname</label>
+                <input id="leader_surname" name="Team Leader Surname" type="text" required />
               </div>
               <div class="form-field full">
-                <label for="boat_type" data-i18n="f_boat_type">Expected Boat Concept</label>
-                <select id="boat_type" name="Boat Concept">
-                  <option value="Displacement / Monohull" data-i18n="f_boat_opt_1">Displacement / Monohull</option>
-                  <option value="Catamaran / Multihull" data-i18n="f_boat_opt_2">Catamaran / Multihull</option>
-                  <option value="Hydrofoil" data-i18n="f_boat_opt_3">Hydrofoil</option>
-                  <option value="Still in design phase" data-i18n="f_boat_opt_4">Still in design phase</option>
-                </select>
+                <label for="leader_phone" data-i18n="f_leader_phone">Phone Number (with dialling code)</label>
+                <input id="leader_phone" name="Team Leader Phone" type="tel" data-i18n-placeholder="f_leader_phone_ph" placeholder="e.g. +48 123 456 789" required />
               </div>
-              <div class="form-field full">
+
+              <h3 class="form-section-title" data-i18n="f_waterbikes_heading">Waterbike Information</h3>
+
+              <div class="form-field">
+                <label for="waterbike-count" data-i18n="f_planned_waterbikes">Number of Planned Waterbikes</label>
+                <input id="waterbike-count" name="Number of Planned Waterbikes" type="number" min="1" max="10" value="1" required />
+              </div>
+              <div class="form-field">
+                <label for="members" data-i18n="f_members">Expected Number of Team Members</label>
+                <input id="members" name="Expected Team Members" type="number" min="2" max="100" value="8" required />
+              </div>
+
+              <div class="waterbikes-stack" id="waterbikes-container"></div>
+
+              <div class="waterbike-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="add-waterbike-btn" data-i18n="f_add_waterbike">+ Add Another Waterbike</button>
+              </div>
+
+              <div class="form-field full" style="margin-top: 6px;">
                 <label for="notes" data-i18n="f_notes">Additional Notes (optional)</label>
                 <textarea id="notes" name="Notes" rows="3"></textarea>
               </div>
@@ -90,7 +110,7 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="assets/js/i18n.js?v=2"></script>
-  <script src="assets/js/app.js?v=2"></script>
+  <script src="assets/js/i18n.js?v=3"></script>
+  <script src="assets/js/app.js?v=3"></script>
 </body>
 </html>
